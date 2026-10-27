@@ -181,7 +181,7 @@
                 <div class="row g-3">
                     {% for trainer in trainers %}
                     <div class="col-sm-12 col-md-6 col-lg-3">
-                        
+
                         <div class="card h-100">
 
                             <div class="card-body d-flex flex-column">
@@ -190,7 +190,7 @@
                                 <p class="card-text">{{trainer[2]}}</p>
                                 <p class="card-text">{{trainer[3]}}</p>
                                 <p class="card-text">{{trainer[4]}}</p>
-                                
+
 
                                 <form action="/switch_trainer" method="post">
                                     <input type="hidden" name="new_trainer_id" value="{{trainer[0]}}">
@@ -200,7 +200,7 @@
                             </div>
                         </div>
                     </div>
-                        {% endfor %}
+                    {% endfor %}
                 </div>
             </div>
             <div class="modal-footer">
@@ -294,34 +294,85 @@
 </table>
 <h1>My clients</h1>
 <table class="table" id="trainer_clients_table">
-  <thead>
-    <tr>
-      <th scope="col">First name</th>
-      <th scope="col">Last name</th>
-      <th scope="col">email</th>
-      <th scope="col">Phone number</th>
-      <th scope="col">height</th>
-      <th scope="col">weight</th>
-      <th scope="col">Gender</th>
-      <th scope="col">Goal</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for client in clients %}
-    <tr>
-      <td>{{client[13]}}</td>
-      <td>{{client[14]}}</td>
-      <td>{{client[15]}}</td>
-      <td>{{client[17]}}</td>
-      <td>{{client[7]}}</td>
-      <td>{{client[8]}}</td>
-      <td>{{client[9]}}</td>
-      <td>{{client[11]}}</td>
+    <thead>
+        <tr>
+            <th scope="col">First name</th>
+            <th scope="col">Last name</th>
+            <th scope="col">email</th>
+            <th scope="col">Phone number</th>
+            <th scope="col">height</th>
+            <th scope="col">weight</th>
+            <th scope="col">Gender</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Program</th>
+            <th scope="col">Attendance in</th>
+            <th scope="col">Attendance out</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for client in clients %}
+        <tr>
+            <td>{{client[13]}}</td>
+            <td>{{client[14]}}</td>
+            <td>{{client[15]}}</td>
+            <td>{{client[17]}}</td>
+            <td>{{client[7]}}</td>
+            <td>{{client[8]}}</td>
+            <td>{{client[9]}}</td>
+            <td>{{client[11]}}</td>
+            <td>
+                <!-- Button trigger modal -->
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal1">
+                    Create
+                </button>
 
-    </tr>
-    {% endfor %}
+                <!-- Modal -->
+                <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel"
+                    aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h1 class="modal-title fs-5" id="exampleModalLabel">Please work</h1>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form action="/create_program" method="post" style="display: block !important;">
+                                    <div class="mb-3">
+                                        <label for="exampleInputEmail1" class="form-label">Program Title</label>
+                                        <input type="text" class="form-control" id="exampleInputEmail1"
+                                            aria-describedby="emailHelp" name="title">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="exampleInputPassword1" class="form-label">Program Description
+                                        </label><br>
+                                        <textarea name="description" id="">
 
-  </tbody>
+                                        </textarea>
+                                    </div>
+        
+                                    <button type="submit" class="btn btn-primary">Submit</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </td>
+
+
+            <td>
+
+                Attendance in
+            </td>
+            <td>
+                Attendance out
+            </td>
+
+
+        </tr>
+        {% endfor %}
+
+    </tbody>
 </table>
 <script>
     const trainerModal = document.getElementById('trainerModal');

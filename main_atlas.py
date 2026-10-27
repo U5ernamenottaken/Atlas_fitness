@@ -221,7 +221,21 @@ def switch_trainer():
          flash('You are already assigned this trainer')
          return redirect(url_for('dashboard'))
 
+@atlas.route("/create_program",methods = ['GET','POST'])
+def create_program():
+   userid =session['user_id']
+   trainer_id = get_trainer_by_userid(userid)
+   client_member_id = get_trainer_clients(trainer_id)
+   if request.method == 'POST':
+      program_title = request.form['title']
+      program_description = request.form['description']
+      program_details = (trainer_id,client_member_id,program_title,program_description)
+      create_program(program_details)
+      return redirect(url_for('dashboard'))
+
+
    
+
 
 
 

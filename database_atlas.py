@@ -217,7 +217,9 @@ def insert_progress(memberid,chest,arms,body_fat_percentage,thighs,waist):
 
 #create programs
 def create_program(program_details):
-     cur.execute("insert into programs(trainer_id,memberid,program_title,program_description)values(%s,%s,%s,%s)",program_details)
+     cur.execute("""insert into 
+     programs(trainer_id,memberid,program_title,program_description)
+     values(%s,%s,%s,%s)""",program_details)
      conn.commit()
 
 program_details=(1,1,'Mobility & Muscle Builder','A balanced training program combining resistance exercises for muscle growth with mobility work to improve range of motion, flexibility, and movement control.')
@@ -227,7 +229,9 @@ program=get_member_program(1)
 
 #update program
 def update_program(memberid,program_title,program_description):
-     cur.execute("update programs set program_title=%s,program_description=%s where memberid=%s",(program_title,program_description,memberid))
+     cur.execute("""update programs 
+     set program_title=%s,program_description=%s 
+     where memberid=%s""",(program_title,program_description,memberid))
      conn.commit()
 
 def check_user_email(email):
@@ -236,7 +240,9 @@ def check_user_email(email):
      return user
 
 def check_user_membership(userid):
-     cur.execute("select*from memberships inner join payments on memberships.payment_id=payments.paymentid where end_date>=current_date and userid=%s",(userid,))
+     cur.execute("""select*from memberships 
+     inner join payments on memberships.payment_id=payments.paymentid
+       where end_date>=current_date and userid=%s""",(userid,))
      status=cur.fetchone()
      return status
 
@@ -260,7 +266,8 @@ chck=check_trainer(10)
 #print(chck)
 
 def check_member_trainer(memberid):
-     cur.execute("""select*from members left join trainer_assignments on members.memberid=trainer_assignments.memberid 
+     cur.execute("""select*from members 
+     left join trainer_assignments on members.memberid=trainer_assignments.memberid 
      where members.memberid=%s 
      order by assignmentid desc limit 1""",(memberid,))
      member_trainer= cur.fetchone()
@@ -272,7 +279,10 @@ def check_assigned_members(trainerid):
      return client_count
 
 def get_trainer_info(trainerid):
-     cur.execute("select*from trainers join users on trainers.userid=users.user_id join trainer_assignments on trainers.trainerid = trainer_assignments.trainer_id where trainerid=%s",(trainerid,))
+     cur.execute("""select*from trainers 
+     join users on trainers.userid=users.user_id 
+     join trainer_assignments on trainers.trainerid = trainer_assignments.trainer_id
+       where trainerid=%s""",(trainerid,))
      trainer_info=cur.fetchone()
      return trainer_info
 
@@ -288,6 +298,24 @@ def get_trainer_clients(trainer_id):
      left join members on members.memberid=assignments.memberid 
      join users on users.user_id=members.userid
      where trainer_id=%s 
+                     """,(trainer_id,))
+     trainer_clients = cur.fetchall()
+     return trainer_clients
+client_details = get_trainer_clients(2)
+print(client_details)
+
+def get_trainer_clients(trainer_id):
+     cur.execute("""
+      select* from
+     (select*,  row_number()over(
+               partition by memberid
+               order by assignment_date desc 
+               )as rn 
+               from trainer_assignments)
+               as assignments 
+     left join members on members.memberid=assignments.memberid 
+     join users on users.user_id=members.userid
+     where trainer_id=%s and where 
                      """,(trainer_id,))
      trainer_clients = cur.fetchall()
      return trainer_clients
