@@ -1,5 +1,5 @@
 from flask import Flask,redirect,render_template,request,url_for,flash,session
-from database_atlas import check_user_email,insert_user,get_payments_by_userid,check_user_membership,insert_payment,insert_membership,check_member,insert_member,get_member_by_userid,update_member,get_members,get_users,insert_trainer,check_trainer,get_trainers,assign_trainer,check_member_trainer,check_assigned_members,get_trainer_info,get_trainer_clients,get_trainer_by_userid
+from database_atlas import check_user_email,insert_user,get_payments_by_userid,check_user_membership,insert_payment,insert_membership,check_member,insert_member,get_member_by_userid,update_member,get_members,get_users,insert_trainer,check_trainer,get_trainers,assign_trainer,check_member_trainer,check_assigned_members,get_trainer_info,get_trainer_clients,get_trainer_by_userid,create_program
 from flask_bcrypt import Bcrypt
 atlas=Flask(__name__)
 bcrypt = Bcrypt(atlas)
@@ -221,15 +221,20 @@ def switch_trainer():
          flash('You are already assigned this trainer')
          return redirect(url_for('dashboard'))
 
-@atlas.route("/create_program",methods = ['GET','POST'])
-def create_program():
+@atlas.route("/create_program_for_client",methods = ['GET','POST'])
+def create_program_for_client():
    userid =session['user_id']
    trainer_id = get_trainer_by_userid(userid)
-   client_member_id = get_trainer_clients(trainer_id)
+   #client_member = get_trainer_clients(trainer_id)
+   #client_member_id = [client[2] for client in client_member]
+
    if request.method == 'POST':
       program_title = request.form['title']
       program_description = request.form['description']
-      program_details = (trainer_id,client_member_id,program_title,program_description)
+      member_id = (request.form['member_id'])
+
+      program_details = (trainer_id,member_id,program_title,program_description)
+      
       create_program(program_details)
       return redirect(url_for('dashboard'))
 

@@ -225,7 +225,7 @@ def create_program(program_details):
 program_details=(1,1,'Mobility & Muscle Builder','A balanced training program combining resistance exercises for muscle growth with mobility work to improve range of motion, flexibility, and movement control.')
 #create_program(program_details)
 program=get_member_program(1)
-#print(program)
+print(program)
 
 #update program
 def update_program(memberid,program_title,program_description):
@@ -262,7 +262,7 @@ def check_trainer(userid):
      trainer = cur.fetchone()
      return trainer
 
-chck=check_trainer(10)
+chck=check_trainer(2)
 #print(chck)
 
 def check_member_trainer(memberid):
@@ -297,12 +297,13 @@ def get_trainer_clients(trainer_id):
                as assignments 
      left join members on members.memberid=assignments.memberid 
      join users on users.user_id=members.userid
-     where trainer_id=%s 
+     where trainer_id=%s and rn=1
                      """,(trainer_id,))
      trainer_clients = cur.fetchall()
      return trainer_clients
 client_details = get_trainer_clients(2)
-print(client_details)
+client_id = [client[2] for client in client_details]
+#print(client_id)
 
 def get_trainer_clients(trainer_id):
      cur.execute("""
@@ -315,7 +316,7 @@ def get_trainer_clients(trainer_id):
                as assignments 
      left join members on members.memberid=assignments.memberid 
      join users on users.user_id=members.userid
-     where trainer_id=%s and where 
+     where trainer_id=%s 
                      """,(trainer_id,))
      trainer_clients = cur.fetchall()
      return trainer_clients
@@ -327,5 +328,7 @@ def get_trainer_by_userid(userid):
      trainerid= cur.fetchone()
      return trainerid
 
+trn = get_trainer_by_userid(5)
+#print(trn)
 
 

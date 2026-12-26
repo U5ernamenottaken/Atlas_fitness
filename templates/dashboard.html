@@ -322,12 +322,12 @@
             <td>{{client[11]}}</td>
             <td>
                 <!-- Button trigger modal -->
-                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal1">
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#programModal" data-member-id="{{ client[2] }}">
                     Create
                 </button>
 
                 <!-- Modal -->
-                <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel"
+                <div class="modal fade" id="programModal" tabindex="-1" aria-labelledby="exampleModalLabel"
                     aria-hidden="true">
                     <div class="modal-dialog">
                         <div class="modal-content">
@@ -337,7 +337,7 @@
                                     aria-label="Close"></button>
                             </div>
                             <div class="modal-body">
-                                <form action="/create_program" method="post" style="display: block !important;">
+                                <form action="/create_program_for_client" method="post" style="display: block !important;">
                                     <div class="mb-3">
                                         <label for="exampleInputEmail1" class="form-label">Program Title</label>
                                         <input type="text" class="form-control" id="exampleInputEmail1"
@@ -349,6 +349,9 @@
                                         <textarea name="description" id="">
 
                                         </textarea>
+                                    </div>
+                                     <div>
+                                        <input type="number" name="member_id" id="member_id" readonly>
                                     </div>
         
                                     <button type="submit" class="btn btn-primary">Submit</button>
@@ -380,6 +383,14 @@
         const button = event.relatedTarget;
         const userid = button.getAttribute('data-userid');
         document.getElementById('userid').value = userid
+    });
+</script>
+<script>
+    const programModal = document.getElementById('programModal');
+    programModal.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        const memberid = button.getAttribute('data-member-id');
+        document.getElementById('member_id').value = memberid
     });
 </script>
 
