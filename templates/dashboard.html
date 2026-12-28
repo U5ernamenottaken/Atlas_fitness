@@ -4,6 +4,7 @@
 <div>
     <h1>This is the Dashboard</h1>
 </div>
+{% if not memberid %}
 <div>
     <!-- Button trigger modal -->
     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#membershipModal">
@@ -43,9 +44,10 @@
             </div>
         </div>
     </div>
+{% else %}
 </div><br>
 
-{% if memberid %}
+ {% if memberid and not member_info %}
 <!-- Button trigger modal -->
 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#profileModal">
     Complete member profile
@@ -96,30 +98,34 @@
         </div>
     </div>
 </div>
-{% endif %}
+ {% endif %}
 
-{% if member_info %}
+{% if member_info  %}
 <p>Height: {{member_info[2]}}</p>
 <p>Weight: {{member_info[3]}}</p>
 <p>Gender: {{member_info[4]}}</p>
 <p>Date of birth: {{member_info[5]}}</p>
+{% if not trainer_exist %}
 <p>Goal: {{member_info[6]}}</p>
 <p>Program title: {{ program[0] }}</p>
-<p>Prgram description: {{ program[1]}}</p>
-
-
-{% if not member_info[8] %}
-<p>You don't have a trainer</p>
-{% else %}
-<p>Trainer name: {{trainer_info[6]}} {{trainer_info[7]}}</p>
+<p>Prgoram description: {{ program[1]}}</p>
 {% endif %}
-{% else %}
+
+
+ {% if not member_info[8]  and not trainer_exist%}
+<p>You don't have a trainer</p>
+ {% elif trainer_exist%}
+<p>Welcome back trainer </p>
+ {% else %}
+<p>Trainer name: {{trainer_info[6]}} {{trainer_info[7]}}</p>
+ {% endif %}
+ {% else %}
 
 <p>No member info captured</p>
 
-{% endif %}
+ {% endif %}
 
-{% if memberid %}
+ {% if memberid %}
 <!-- Button trigger modal -->
 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#edit_profileModal">
     Update member profile
@@ -164,7 +170,7 @@
             </div>
         </div>
     </div>
-    {% endif %}
+{% endif %}
 </div>
 <!-- Button trigger modal -->
 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
@@ -214,11 +220,11 @@
     </div>
 
 </div>
+{% endif %}
 
-
-
-<h1>Users</h1>
-<table class="table" id="user_table">
+{% if session['role'] == 'admin' %}
+ <h1>Users</h1>
+ <table class="table" id="user_table">
     <thead>
         <tr>
             <th scope="col">First name</th>
@@ -293,7 +299,10 @@
         {% endfor %}
 
     </tbody>
-</table>
+ </table>
+{% endif %}
+
+{% if trainer_exist %}
 <h1>My clients</h1>
 <table class="table" id="trainer_clients_table">
     <thead>
@@ -308,7 +317,6 @@
             <th scope="col">Goal</th>
             <th scope="col">Program</th>
             <th scope="col">Attendance in</th>
-            <th scope="col">Attendance out</th>
         </tr>
     </thead>
     <tbody>
@@ -353,7 +361,7 @@
                                         </textarea>
                                     </div>
                                      <div>
-                                        <input type="number" name="member_id" id="member_id" readonly>
+                                        <input type="hidden" name="member_id" id="member_id" readonly>
                                     </div>
         
                                     <button type="submit" class="btn btn-primary">Submit</button>
@@ -369,9 +377,6 @@
 
                 Attendance in
             </td>
-            <td>
-                Attendance out
-            </td>
 
 
         </tr>
@@ -379,6 +384,7 @@
 
     </tbody>
 </table>
+{% endif %}
 <script>
     const trainerModal = document.getElementById('trainerModal');
     trainerModal.addEventListener('show.bs.modal', function (event) {

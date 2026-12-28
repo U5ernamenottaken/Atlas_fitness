@@ -190,6 +190,7 @@ def dashboard():
   users=get_users()
   trainer_info=None
   memberid=None
+  program=None
   memberid=get_member_by_userid(user_id)
   if memberid!=None:
    member_info = check_member_trainer(memberid[0])
@@ -200,7 +201,7 @@ def dashboard():
          trainer_info = get_trainer_info(trainerid)
 
   return render_template('dashboard.html',member_info=member_info,users=users,
-                         trainer_info=trainer_info,memberid=memberid,clients=clients,program=program)
+                         trainer_info=trainer_info,memberid=memberid,clients=clients,program=program,trainer_exist=trainers)
 
    
 
@@ -237,7 +238,7 @@ def create_program_for_client():
       program_details = (trainer_id,member_id,program_title,program_description)
       
       create_program(program_details)
-      flash("Program created successfully")
+      flash("Program created successfully",'success')
       return redirect(url_for('dashboard'))
 
 

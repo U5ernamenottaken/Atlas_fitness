@@ -225,7 +225,7 @@ def create_program(program_details):
 program_details=(1,1,'Mobility & Muscle Builder','A balanced training program combining resistance exercises for muscle growth with mobility work to improve range of motion, flexibility, and movement control.')
 #create_program(program_details)
 program=get_member_program(1)
-print(program)
+#print(program)
 
 #update program
 def update_program(memberid,program_title,program_description):
