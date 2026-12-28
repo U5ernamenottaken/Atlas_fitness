@@ -173,12 +173,12 @@
 {% endif %}
 </div>
 <!-- Button trigger modal -->
-<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#switchModal">
     Switch Trainer
 </button>
 
 <!-- Modal -->
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="switchModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -315,8 +315,12 @@
             <th scope="col">weight</th>
             <th scope="col">Gender</th>
             <th scope="col">Goal</th>
+            {% if program %}
             <th scope="col">Program</th>
-            <th scope="col">Attendance in</th>
+            {% endif %}
+            <th scope="col">update</th>
+            
+            <th scope="col">Attendance</th>
         </tr>
     </thead>
     <tbody>
@@ -330,6 +334,7 @@
             <td>{{client[8]}}</td>
             <td>{{client[9]}}</td>
             <td>{{client[11]}}</td>
+            {% if program %}
             <td>
                 <!-- Button trigger modal -->
                 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#programModal" data-member-id="{{ client[2] }}">
@@ -342,7 +347,7 @@
                     <div class="modal-dialog">
                         <div class="modal-content">
                             <div class="modal-header">
-                                <h1 class="modal-title fs-5" id="exampleModalLabel">Please work</h1>
+                                <h1 class="modal-title fs-5" id="exampleModalLabel">Create program</h1>
                                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                                     aria-label="Close"></button>
                             </div>
@@ -371,8 +376,49 @@
                     </div>
                 </div>
             </td>
+            {% endif %}
+            <td>
+                <!-- Button trigger modal -->
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#programModal2" data-member-id="{{ client[2] }}">
+                    Update
+                </button>
 
+                <!-- Modal -->
+                <div class="modal fade" id="programModal2" tabindex="-1" aria-labelledby="exampleModalLabel"
+                    aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h1 class="modal-title fs-5" id="exampleModalLabel">Update program</h1>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form action="/update_program_for_client" method="post" style="display: block !important;">
+                                    <div class="mb-3">
+                                        <label for="exampleInputEmail1" class="form-label">Program Title</label>
+                                        <input type="text" class="form-control" id="exampleInputEmail1"
+                                            aria-describedby="emailHelp" name="update_title">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="exampleInputPassword1" class="form-label">Program Description
+                                        </label><br>
+                                        <textarea name="update_description" id="">
 
+                                        </textarea>
+                                    </div>
+                                     <div>
+                                        <input type="hidden" name="update_member_id" id="member_id" readonly>
+                                    </div>
+        
+                                    <button type="submit" class="btn btn-primary">Submit</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </td>
+            
             <td>
 
                 Attendance in
@@ -401,6 +447,15 @@
         document.getElementById('member_id').value = memberid
     });
 </script>
+<script>
+    const programModal2 = document.getElementById('programModal');
+    programModal2.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        const memberid = button.getAttribute('data-member-id');
+        document.getElementById('member_id').value = memberid
+    });
+</script>
+
 
 
 

@@ -244,6 +244,19 @@ def create_program_for_client():
 
    
 
+@atlas.route("/update_program_for_client",methods=['GET','POST'])
+def update_program():
+   userid = session['user_id']
+   memberid = get_member_by_userid(userid)
+   if get_member_program(memberid[0]):
+      program_title = request.form['update_title']
+      program_description = request.form['update_description']
+      update_program(memberid,program_title,program_description)
+      flash('Program updated successfully','success')
+   else:
+      flash('Member does not have a program currently','danger')
+
+   return redirect(url_for('dashboard'))
 
 
 
