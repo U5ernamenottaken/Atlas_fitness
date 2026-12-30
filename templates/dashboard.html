@@ -44,10 +44,10 @@
             </div>
         </div>
     </div>
-{% else %}
+    {% else %}
 </div><br>
 
- {% if memberid and not member_info %}
+{% if memberid and not member_info %}
 <!-- Button trigger modal -->
 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#profileModal">
     Complete member profile
@@ -98,34 +98,34 @@
         </div>
     </div>
 </div>
- {% endif %}
+{% endif %}
 
-{% if member_info  %}
+{% if member_info %}
 <p>Height: {{member_info[2]}}</p>
 <p>Weight: {{member_info[3]}}</p>
 <p>Gender: {{member_info[4]}}</p>
 <p>Date of birth: {{member_info[5]}}</p>
 {% if not trainer_exist %}
 <p>Goal: {{member_info[6]}}</p>
-<p>Program title: {{ program[0] }}</p>
-<p>Prgoram description: {{ program[1]}}</p>
+<p>Program title: {{ program[3] }}</p>
+<p>Prgoram description: {{ program[4]}}</p>
 {% endif %}
 
 
- {% if not member_info[8]  and not trainer_exist%}
+{% if not member_info[8] and not trainer_exist%}
 <p>You don't have a trainer</p>
- {% elif trainer_exist%}
+{% elif trainer_exist%}
 <p>Welcome back trainer </p>
- {% else %}
+{% else %}
 <p>Trainer name: {{trainer_info[6]}} {{trainer_info[7]}}</p>
- {% endif %}
- {% else %}
+{% endif %}
+{% else %}
 
 <p>No member info captured</p>
 
- {% endif %}
+{% endif %}
 
- {% if memberid %}
+{% if memberid %}
 <!-- Button trigger modal -->
 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#edit_profileModal">
     Update member profile
@@ -170,7 +170,7 @@
             </div>
         </div>
     </div>
-{% endif %}
+    {% endif %}
 </div>
 <!-- Button trigger modal -->
 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#switchModal">
@@ -185,9 +185,11 @@
                 <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
+
             <div class="modal-body">
+
                 <div class="row g-3">
-                    {% for trainer in trainers %}
+                {% for trainer in card_trainers %}
                     <div class="col-sm-12 col-md-6 col-lg-3">
 
                         <div class="card h-100">
@@ -198,33 +200,39 @@
                                 <p class="card-text">{{trainer[2]}}</p>
                                 <p class="card-text">{{trainer[3]}}</p>
                                 <p class="card-text">{{trainer[4]}}</p>
-
-
+                        
                                 <form action="/switch_trainer" method="post">
                                     <input type="hidden" name="new_trainer_id" value="{{trainer[0]}}">
                                     <button type="submit">Choose</button>
                                 </form>
-
                             </div>
+
+                
                         </div>
                     </div>
                     {% endfor %}
                 </div>
+                
+
             </div>
+
+
+
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 <button type="button" class="btn btn-primary">Save changes</button>
             </div>
-
         </div>
+
     </div>
+</div>
 
 </div>
 {% endif %}
 
 {% if session['role'] == 'admin' %}
- <h1>Users</h1>
- <table class="table" id="user_table">
+<h1>Users</h1>
+<table class="table" id="user_table">
     <thead>
         <tr>
             <th scope="col">First name</th>
@@ -299,7 +307,7 @@
         {% endfor %}
 
     </tbody>
- </table>
+</table>
 {% endif %}
 
 {% if trainer_exist %}
@@ -315,11 +323,11 @@
             <th scope="col">weight</th>
             <th scope="col">Gender</th>
             <th scope="col">Goal</th>
-            {% if program %}
-            <th scope="col">Program</th>
-            {% endif %}
-            <th scope="col">update</th>
             
+            <th scope="col">Program</th>
+            
+            <th scope="col">update</th>
+
             <th scope="col">Attendance</th>
         </tr>
     </thead>
@@ -334,10 +342,11 @@
             <td>{{client[8]}}</td>
             <td>{{client[9]}}</td>
             <td>{{client[11]}}</td>
-            {% if program %}
+            
             <td>
                 <!-- Button trigger modal -->
-                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#programModal" data-member-id="{{ client[2] }}">
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#programModal"
+                    data-member-id="{{ client[2] }}">
                     Create
                 </button>
 
@@ -352,7 +361,8 @@
                                     aria-label="Close"></button>
                             </div>
                             <div class="modal-body">
-                                <form action="/create_program_for_client" method="post" style="display: block !important;">
+                                <form action="/create_program_for_client" method="post"
+                                    style="display: block !important;">
                                     <div class="mb-3">
                                         <label for="exampleInputEmail1" class="form-label">Program Title</label>
                                         <input type="text" class="form-control" id="exampleInputEmail1"
@@ -365,10 +375,10 @@
 
                                         </textarea>
                                     </div>
-                                     <div>
+                                    <div>
                                         <input type="hidden" name="member_id" id="member_id" readonly>
                                     </div>
-        
+
                                     <button type="submit" class="btn btn-primary">Submit</button>
                                 </form>
                             </div>
@@ -376,10 +386,11 @@
                     </div>
                 </div>
             </td>
-            {% endif %}
+            
             <td>
                 <!-- Button trigger modal -->
-                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#programModal2" data-member-id="{{ client[2] }}">
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#programModal2"
+                    data-member-id="{{ client[2] }}">
                     Update
                 </button>
 
@@ -394,7 +405,8 @@
                                     aria-label="Close"></button>
                             </div>
                             <div class="modal-body">
-                                <form action="/update_program_for_client" method="post" style="display: block !important;">
+                                <form action="/update_program_for_client" method="post"
+                                    style="display: block !important;">
                                     <div class="mb-3">
                                         <label for="exampleInputEmail1" class="form-label">Program Title</label>
                                         <input type="text" class="form-control" id="exampleInputEmail1"
@@ -407,10 +419,10 @@
 
                                         </textarea>
                                     </div>
-                                     <div>
+                                    <div>
                                         <input type="hidden" name="update_member_id" id="member_id" readonly>
                                     </div>
-        
+
                                     <button type="submit" class="btn btn-primary">Submit</button>
                                 </form>
                             </div>
@@ -418,7 +430,7 @@
                     </div>
                 </div>
             </td>
-            
+
             <td>
 
                 Attendance in
@@ -448,8 +460,8 @@
     });
 </script>
 <script>
-    const programModal2 = document.getElementById('programModal');
-    programModal2.addEventListener('show.bs.modal', function (event) {
+    const switchModal = document.getElementById('switchModal');
+    switchModal.addEventListener('show.bs.modal', function (event) {
         const button = event.relatedTarget;
         const memberid = button.getAttribute('data-member-id');
         document.getElementById('member_id').value = memberid

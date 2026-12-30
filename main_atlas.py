@@ -182,10 +182,14 @@ def choose_trainer():
 
 @atlas.route("/dashboard")
 def dashboard():
+  card_trainers=get_trainers()
 
   user_id = session['user_id']
   trainers=get_trainer_by_userid(user_id)
-  clients=get_trainer_clients(trainers)
+  if trainers:
+   clients=get_trainer_clients(trainers[0])
+  else:
+   clients=[]
   member_info = None
   users=get_users()
   trainer_info=None
@@ -201,7 +205,7 @@ def dashboard():
          trainer_info = get_trainer_info(trainerid)
 
   return render_template('dashboard.html',member_info=member_info,users=users,
-                         trainer_info=trainer_info,memberid=memberid,clients=clients,program=program,trainer_exist=trainers)
+                         trainer_info=trainer_info,memberid=memberid,clients=clients,program=program,trainer_exist=trainers,card_trainers=card_trainers)
 
    
 
@@ -248,7 +252,7 @@ def create_program_for_client():
 def update_program():
    userid = session['user_id']
    memberid = get_member_by_userid(userid)
-   if get_member_program(memberid[0]):
+   if get_member_program(memberid[2]):
       program_title = request.form['update_title']
       program_description = request.form['update_description']
       update_program(memberid,program_title,program_description)

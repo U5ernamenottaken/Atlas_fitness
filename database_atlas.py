@@ -121,7 +121,7 @@ def get_member_progress(memberid):
 
 #fetch member program 
 def get_member_program(memberid):
-     cur.execute("select program_title,program_description from programs where memberid=%s",(memberid,))
+     cur.execute("select * from programs where memberid=%s",(memberid,))
      member_program=cur.fetchone()
      return member_program
 
@@ -291,7 +291,7 @@ def get_trainer_clients(trainer_id):
       select* from
      (select*,  row_number()over(
                partition by memberid
-               order by assignment_date desc 
+               order by assignment_date desc, assignmentid desc
                )as rn 
                from trainer_assignments)
                as assignments 
@@ -305,21 +305,7 @@ client_details = get_trainer_clients(2)
 client_id = [client[2] for client in client_details]
 #print(client_id)
 
-def get_trainer_clients(trainer_id):
-     cur.execute("""
-      select* from
-     (select*,  row_number()over(
-               partition by memberid
-               order by assignment_date desc 
-               )as rn 
-               from trainer_assignments)
-               as assignments 
-     left join members on members.memberid=assignments.memberid 
-     join users on users.user_id=members.userid
-     where trainer_id=%s 
-                     """,(trainer_id,))
-     trainer_clients = cur.fetchall()
-     return trainer_clients
+
 
 def get_trainer_by_userid(userid):
      cur.execute("""
@@ -329,6 +315,6 @@ def get_trainer_by_userid(userid):
      return trainerid
 
 trn = get_trainer_by_userid(5)
-#print(trn)
+print(trn)
 
 
