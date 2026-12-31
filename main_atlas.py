@@ -1,5 +1,5 @@
 from flask import Flask,redirect,render_template,request,url_for,flash,session
-from database_atlas import check_user_email,insert_user,get_payments_by_userid,check_user_membership,insert_payment,insert_membership,check_member,insert_member,get_member_by_userid,update_member,get_members,get_users,insert_trainer,check_trainer,get_trainers,assign_trainer,check_member_trainer,check_assigned_members,get_trainer_info,get_trainer_clients,get_trainer_by_userid,create_program,get_member_program
+from database_atlas import check_user_email,insert_user,get_payments_by_userid,check_user_membership,insert_payment,insert_membership,check_member,insert_member,get_member_by_userid,update_member,get_users,insert_trainer,check_trainer,get_trainers,assign_trainer,check_member_trainer,check_assigned_members,get_trainer_info,get_trainer_clients,get_trainer_by_userid,create_program,get_member_program,update_program,insert_attendance
 from flask_bcrypt import Bcrypt
 atlas=Flask(__name__)
 bcrypt = Bcrypt(atlas)
@@ -189,7 +189,7 @@ def dashboard():
   if trainers:
    clients=get_trainer_clients(trainers[0])
   else:
-   clients=[]
+   clients=None
   member_info = None
   users=get_users()
   trainer_info=None
@@ -204,8 +204,7 @@ def dashboard():
       if trainerid!=None:
          trainer_info = get_trainer_info(trainerid)
 
-  return render_template('dashboard.html',member_info=member_info,users=users,
-                         trainer_info=trainer_info,memberid=memberid,clients=clients,program=program,trainer_exist=trainers,card_trainers=card_trainers)
+  return render_template('dashboard.html',member_info=member_info,users=users,trainer_info=trainer_info,memberid=memberid,clients=clients,program=program,trainer_exist=trainers,card_trainers=card_trainers)
 
    
 
@@ -249,21 +248,29 @@ def create_program_for_client():
    
 
 @atlas.route("/update_program_for_client",methods=['GET','POST'])
-def update_program():
-   userid = session['user_id']
-   memberid = get_member_by_userid(userid)
-   if get_member_program(memberid[2]):
+def update_client_program():
+   if request.method== 'POST':
+      memberid=request.form['update_member_id']
       program_title = request.form['update_title']
       program_description = request.form['update_description']
-      update_program(memberid,program_title,program_description)
-      flash('Program updated successfully','success')
-   else:
-      flash('Member does not have a program currently','danger')
+      if get_member_program(memberid):
+       update_program(memberid,program_title,program_description)
+       flash('Program updated successfully','success')
+      else:
+         flash('Member does not have a program currently','danger')
 
    return redirect(url_for('dashboard'))
 
 
+@atlas.route("/record_attendance",methods=['GET','POST'])
+def take_attendance():
+ if request.method=='POST':
+    memberid = request.form['memberid']
+    insert_attendance(memberid)
+    flash('Let the workout begin','success')
 
+ return redirect(url_for('dashboard'))
+    
 
 @atlas.route("/test-id")
 def test_id():

@@ -181,15 +181,12 @@ payment1=(3,'Mpesa',7000)
 payments=get_payments()
 #print(payments)
 
-#create attendance check_in
-def insert_attendance_in(memberid):
-     cur.execute("insert into(memberid)values(%s)",memberid)
+#create attendance
+def insert_attendance(memberid):
+     cur.execute("insert into attendance(memberid)values(%s)",memberid)
      conn.commit()
 
-#update attendance check out
-def update_attendance_check_out(memberid):
-     cur.execute("update attendance set check_out=current_timestamp where memberid=%s",(memberid,))
-     conn.commit()
+
 
 #insert trainer
 def insert_trainer(trainer_details):
@@ -297,7 +294,8 @@ def get_trainer_clients(trainer_id):
                as assignments 
      left join members on members.memberid=assignments.memberid 
      join users on users.user_id=members.userid
-     where trainer_id=%s and rn=1
+     left join programs on programs.memberid=members.memberid
+     where assignments.trainer_id=%s and rn=1
                      """,(trainer_id,))
      trainer_clients = cur.fetchall()
      return trainer_clients
