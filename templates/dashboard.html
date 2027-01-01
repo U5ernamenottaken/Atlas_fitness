@@ -123,8 +123,39 @@
 <p>Waist:{{current_progress[7]}}</p>
 <p>Weight:{{current_progress[8]}}</p>
 <p>Last recorded: {{current_progress[2]}}</p>
+<div>
+  <canvas id="progressChart">
+    
+  </canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  const ctx = document.getElementById('progressChart');
 
 
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: {{dates | safe}},
+      datasets: [{
+        label: 'Progress body fat',
+        data: {{body_fat | safe}},
+        borderWidth: 1
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+
+</script>
+ 
 {% endif %}
 
 
@@ -570,6 +601,4 @@
         document.getElementById('userid').value = userid
     });
 </script>
-
-
 {% endblock %}

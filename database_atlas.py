@@ -120,7 +120,9 @@ def get_member_current_progress(memberid):
      return member_progress
 print(get_member_current_progress(3))
 def get_member_progress_overtime(memberid):
-     cur.execute("select*from progress where memberid=%s order by date asc,progressid asc")
+     cur.execute("select*from progress where memberid=%s order by date asc,progressid asc",(memberid,))
+     member_progress_overtime=cur.fetchall()
+     return member_progress_overtime
 #fetch member program 
 def get_member_program(memberid):
      cur.execute("select * from programs where memberid=%s",(memberid,))

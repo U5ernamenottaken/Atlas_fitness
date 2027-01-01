@@ -1,5 +1,5 @@
 from flask import Flask,redirect,render_template,request,url_for,flash,session
-from database_atlas import check_user_email,insert_user,get_payments_by_userid,check_user_membership,insert_payment,insert_membership,check_member,insert_member,get_member_by_userid,update_member,get_users,insert_trainer,check_trainer,get_trainers,assign_trainer,check_member_trainer,check_assigned_members,get_trainer_info,get_trainer_clients,get_trainer_by_userid,create_program,get_member_program,update_program,insert_attendance,get_member_current_progress,insert_progress
+from database_atlas import check_user_email,insert_user,get_payments_by_userid,check_user_membership,insert_payment,insert_membership,check_member,insert_member,get_member_by_userid,update_member,get_users,insert_trainer,check_trainer,get_trainers,assign_trainer,check_member_trainer,check_assigned_members,get_trainer_info,get_trainer_clients,get_trainer_by_userid,create_program,get_member_program,update_program,insert_attendance,get_member_current_progress,insert_progress,get_member_progress_overtime
 from flask_bcrypt import Bcrypt
 atlas=Flask(__name__)
 bcrypt = Bcrypt(atlas)
@@ -183,6 +183,7 @@ def choose_trainer():
 @atlas.route("/dashboard")
 def dashboard():
   card_trainers=get_trainers()
+  
 
   user_id = session['user_id']
   trainers=get_trainer_by_userid(user_id)
@@ -200,6 +201,10 @@ def dashboard():
    member_info = check_member_trainer(memberid[0])
    program = get_member_program(memberid[0])
    current_progress=get_member_current_progress(memberid[0])
+   progress_data = get_member_progress_overtime(memberid[0])
+   dates = [str(i[2]) for i in progress_data]
+   body_fat = [float(i[5]) for i in progress_data]
+   weight = [i[8] for i in progress_data]
    if member_info:
       trainerid=member_info[8]
       if trainerid!=None:
@@ -208,7 +213,8 @@ def dashboard():
   return render_template('dashboard.html',member_info=member_info,
                          users=users,trainer_info=trainer_info,memberid=memberid,
                          clients=clients,program=program,trainer_exist=trainers,
-                         card_trainers=card_trainers,current_progress=current_progress)
+                         card_trainers=card_trainers,current_progress=current_progress
+                         ,dates=dates,body_fat=body_fat,weight=weight)
 
    
 
