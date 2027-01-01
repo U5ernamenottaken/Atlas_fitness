@@ -1,5 +1,5 @@
 from flask import Flask,redirect,render_template,request,url_for,flash,session
-from database_atlas import check_user_email,insert_user,get_payments_by_userid,check_user_membership,insert_payment,insert_membership,check_member,insert_member,get_member_by_userid,update_member,get_users,insert_trainer,check_trainer,get_trainers,assign_trainer,check_member_trainer,check_assigned_members,get_trainer_info,get_trainer_clients,get_trainer_by_userid,create_program,get_member_program,update_program,insert_attendance
+from database_atlas import check_user_email,insert_user,get_payments_by_userid,check_user_membership,insert_payment,insert_membership,check_member,insert_member,get_member_by_userid,update_member,get_users,insert_trainer,check_trainer,get_trainers,assign_trainer,check_member_trainer,check_assigned_members,get_trainer_info,get_trainer_clients,get_trainer_by_userid,create_program,get_member_program,update_program,insert_attendance,get_member_current_progress,insert_progress
 from flask_bcrypt import Bcrypt
 atlas=Flask(__name__)
 bcrypt = Bcrypt(atlas)
@@ -199,12 +199,16 @@ def dashboard():
   if memberid!=None:
    member_info = check_member_trainer(memberid[0])
    program = get_member_program(memberid[0])
+   current_progress=get_member_current_progress(memberid[0])
    if member_info:
       trainerid=member_info[8]
       if trainerid!=None:
          trainer_info = get_trainer_info(trainerid)
 
-  return render_template('dashboard.html',member_info=member_info,users=users,trainer_info=trainer_info,memberid=memberid,clients=clients,program=program,trainer_exist=trainers,card_trainers=card_trainers)
+  return render_template('dashboard.html',member_info=member_info,
+                         users=users,trainer_info=trainer_info,memberid=memberid,
+                         clients=clients,program=program,trainer_exist=trainers,
+                         card_trainers=card_trainers,current_progress=current_progress)
 
    
 
@@ -272,9 +276,20 @@ def take_attendance():
  return redirect(url_for('dashboard'))
     
 
-@atlas.route("/test-id")
-def test_id():
-    user_id = session["user_id"]
-    return render_template('test.html',user_id=user_id)
+@atlas.route("/record_progress",methods=['GET','POST'])
+def record_progress():
+   userid=session['user_id']
+   memberid=get_member_by_userid(userid)
+   
+   if request.method=='POST':
+      chest=request.form['chest']
+      arm=request.form['arm']
+      body_fat=request.form['body_fat']
+      thighs=request.form['thighs']
+      waist=request.form['waist']
+      weight=request.form['weight']
+   insert_progress(memberid[0],chest,arm,body_fat,thighs,waist,weight)
+   flash('Progress recorded successfully','success')
+   return redirect(url_for('dashboard'))
 
 atlas.run(debug=True)

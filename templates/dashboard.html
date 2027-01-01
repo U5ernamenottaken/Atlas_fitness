@@ -108,7 +108,23 @@
 {% if not trainer_exist %}
 <p>Goal: {{member_info[6]}}</p>
 <p>Program title: {{ program[3] }}</p>
-<p>Prgoram description: {{ program[4]}}</p>
+<p>Prgoram description</p>
+<div class="mb-3">
+  <label for="exampleFormControlTextarea1" class="form-label">Example textarea</label>
+  <textarea class="form-control" id="exampleFormControlTextarea1" rows="8">
+    {{program[4]}}
+  </textarea>
+</div>
+<h1>Current progress</h1>
+<p>Chest:{{current_progress[3]}}</p>
+<p>Arms:{{current_progress[4]}}</p>
+<p>Body Fat percentage:{{current_progress[5]}}</p>
+<p>Thighs:{{current_progress[6]}}</p>
+<p>Waist:{{current_progress[7]}}</p>
+<p>Weight:{{current_progress[8]}}</p>
+<p>Last recorded: {{current_progress[2]}}</p>
+
+
 {% endif %}
 
 
@@ -125,14 +141,14 @@
 
 {% endif %}
 
-{% if memberid %}
-<!-- Button trigger modal -->
-<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#edit_profileModal">
+{% if memberid and not trainer_exist%}
+ <!-- Button trigger modal -->
+ <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#edit_profileModal">
     Update member profile
-</button>
+ </button>
 
-<!-- Modal -->
-<div class="modal fade" id="edit_profileModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+ <!-- Modal -->
+ <div class="modal fade" id="edit_profileModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -170,15 +186,15 @@
             </div>
         </div>
     </div>
-    {% endif %}
-</div>
-<!-- Button trigger modal -->
-<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#switchModal">
+    
+ </div>
+ <!-- Button trigger modal -->
+ <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#switchModal">
     Switch Trainer
-</button>
+ </button>
 
-<!-- Modal -->
-<div class="modal fade" id="switchModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+ <!-- Modal -->
+ <div class="modal fade" id="switchModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -225,9 +241,71 @@
         </div>
 
     </div>
-</div>
+ </div>
 
-</div>
+ </div>
+  <!-- Button trigger modal -->
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#progressModal" data-member_id="">
+                    record progress
+                </button>
+
+                <!-- Modal -->
+                <div class="modal fade" id="progressModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                    aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form action="/record_progress" method="POST">
+                                    <input type="hidden" name="member_id" id="">
+                                    <div class="mb-3">
+                                        <label for="exampleInputEmail1" class="form-label">Chest width</label>
+                                        <input type="number" class="form-control" id="exampleInputEmail1"
+                                            aria-describedby="emailHelp" name="chest" />
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="exampleInputEmail1" class="form-label">Arm width</label>
+                                        <input type="number" class="form-control" id="exampleInputEmail1"
+                                            aria-describedby="emailHelp" name="arm" />
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="exampleInputEmail1" class="form-label">Body fat percentage
+                                        </label>
+                                        <input type="number" class="form-control" id="exampleInputEmail1"
+                                            aria-describedby="emailHelp" name="body_fat" />
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="exampleInputEmail1" class="form-label">Thighs</label>
+                                        <input type="number" class="form-control" id="exampleInputEmail1"
+                                            aria-describedby="emailHelp" name="thighs" />
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="exampleInputEmail1" class="form-label">Waist</label>
+                                        <input type="number" class="form-control" id="exampleInputEmail1"
+                                            aria-describedby="emailHelp" name="waist" />
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="exampleInputEmail1" class="form-label">Weight</label>
+                                        <input type="number" class="form-control" id="exampleInputEmail1"
+                                            aria-describedby="emailHelp" name="weight" />
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary">Submit</button>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-primary">Save changes</button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            
 {% endif %}
 
 {% if session['role'] == 'admin' %}
@@ -330,10 +408,11 @@
             <th scope="col">update</th>
             {% endif %}
             <th scope="col">Attendance</th>
+            <th scope="col">Progress</th>
         </tr>
     </thead>
     <tbody>
-        
+
         <tr>
             <td>{{client[13]}}</td>
             <td>{{client[14]}}</td>
@@ -370,12 +449,12 @@
                                             aria-describedby="emailHelp" name="title" placeholder="{{ client[21]}}">
                                     </div>
                                     <div class="mb-3">
-                                        <label for="exampleInputPassword1" class="form-label">Program Description
-                                        </label><br>
-                                        <textarea name="description" id="">
-                                           
-
-                                        </textarea>
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlTextarea1" class="form-label">Program
+                                                description</label>
+                                            <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"
+                                                name="description"></textarea>
+                                        </div>
                                     </div>
                                     <div>
                                         <input type="hidden" name="member_id" id="member_id" readonly>
@@ -411,16 +490,17 @@
                                     style="display: block !important;">
                                     <div class="mb-3">
                                         <label for="exampleInputEmail1" class="form-label">Program Title</label>
-                                        <input type="text" class="form-control" id="title"
-                                            aria-describedby="emailHelp" name="update_title" value="{{ client[22]}}">
+                                        <input type="text" class="form-control" id="title" aria-describedby="emailHelp"
+                                            name="update_title" value="{{ client[22]}}">
                                     </div>
                                     <div class="mb-3">
-                                        <label for="exampleInputPassword1" class="form-label">Program Description
-                                        </label><br>
-                                        <textarea name="update_description" id="description">
-                                             {{ client[23] }}
-
-                                        </textarea>
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlTextarea1" class="form-label">Program
+                                                description</label>
+                                            <textarea class="form-control" id="description" rows="3"
+                                                name="update_description">
+                                            {{ client[23] }}</textarea>
+                                        </div>
                                     </div>
                                     <div>
                                         <input type="hidden" name="update_member_id" id="member_id" readonly>
@@ -439,14 +519,15 @@
                 <form action="/record_attendance" method="post">
                     <button type="submit" value="{{client[2]}}" name="memberid">Record attendance</button>
                 </form>
-
-                
             </td>
-     {% endfor %}
+            <td>
+                view progress
+            </td>
+            {% endfor %}
 
 
         </tr>
-        
+
 
     </tbody>
 </table>
@@ -476,12 +557,19 @@
         const description = button.getAttribute('data-description')
         document.getElementById('member_id').value = memberid
         document.getElementById('title').value = title
-        document.getElementById('description').value= description
+        document.getElementById('description').value = description
     });
 </script>
 
 
-
+<script>
+    const programModal = document.getElementById('programModal');
+    programModal.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        const userid = button.getAttribute('data-memberid');
+        document.getElementById('userid').value = userid
+    });
+</script>
 
 
 {% endblock %}

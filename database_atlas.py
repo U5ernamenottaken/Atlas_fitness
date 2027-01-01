@@ -114,11 +114,13 @@ def get_attendance_per_date():
      return attendance_per_day
 
 #fetch member progress
-def get_member_progress(memberid):
-     cur.execute("select*from progress where memberid=%s",(memberid))
+def get_member_current_progress(memberid):
+     cur.execute("select*from progress where memberid=%s order by date desc,progressid desc limit 1",(memberid,))
      member_progress=cur.fetchone()
      return member_progress
-
+print(get_member_current_progress(3))
+def get_member_progress_overtime(memberid):
+     cur.execute("select*from progress where memberid=%s order by date asc,progressid asc")
 #fetch member program 
 def get_member_program(memberid):
      cur.execute("select * from programs where memberid=%s",(memberid,))
@@ -208,8 +210,8 @@ assignment_one=(1,1)
 
 
 #insert progress
-def insert_progress(memberid,chest,arms,body_fat_percentage,thighs,waist):
-     cur.execute("insert into progress(memberid,chest,arms,body_fat_percentage,thighs,waist)values(%s,%s,%s,%s,%s,%s,%s)",(memberid,chest,arms,body_fat_percentage,thighs,waist))
+def insert_progress(memberid,chest,arms,body_fat_percentage,thighs,waist,weight):
+     cur.execute("insert into progress(memberid,chest,arms,body_fat_percentage,thighs,waist,weight)values(%s,%s,%s,%s,%s,%s,%s)",(memberid,chest,arms,body_fat_percentage,thighs,waist,weight))
      conn.commit()
 
 #create programs
